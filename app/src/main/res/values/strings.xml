@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Blood Donation Center</string>
+    <string name="add_blood_request">Add Blood Request</string>
+    <string name="patient_name">Patient Name</string>
+    <string name="blood_group">Blood Group</string>
+    <string name="hospital_name">Hospital Name</string>
+    <string name="contact_number">Contact Number</string>
+    <string name="urgency">Urgency</string>
+    <string name="normal">Normal</string>
+    <string name="emergency">Emergency</string>
+    <string name="submit">Submit</string>
+    <string name="respond">Respond</string>
+    <string name="confirm_respond">Do you want to respond to this blood request?</string>
+    <string name="responded">You have responded to a %s blood request successfully.</string>
+    <string name="thank_you">Thank you for saving a life ❤️</string>
+    <string name="confirm_post">Are you sure you want to post this request?</string>
+    <string name="post_success">New blood request posted successfully.</string>
+    <string name="call_now">Call Now</string>
+    <string name="share_request">Share Request</string>
+    <string name="request_details">Request Details</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="blood_requests">Blood Requests</string>
+    <string-array name="blood_groups">
+        <item>A+</item>
+        <item>A-</item>
+        <item>B+</item>
+        <item>B-</item>
+        <item>AB+</item>
+        <item>AB-</item>
+        <item>O+</item>
+        <item>O-</item>
+    </string-array>
+</resources>
