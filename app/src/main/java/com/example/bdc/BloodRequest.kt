@@ -9,5 +9,6 @@ data class BloodRequest(
     val hospitalName: String = "",
     val contactNumber: String = "",
     val urgency: String = "Normal", // Normal or Emergency
+    val ownerToken: String? = null,
     val timestamp: Long = System.currentTimeMillis()
 ) : Serializable

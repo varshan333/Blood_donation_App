@@ -12,6 +12,11 @@ class NotificationHelper(private val context: Context) {
     private val notificationManager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
     private val channelId = "blood_request_channel"
 
+    companion object {
+        const val NOTIFICATION_ID_RESPOND = 1
+        const val NOTIFICATION_ID_NEW_REQUEST = 2
+    }
+
     init {
         createNotificationChannel()
     }

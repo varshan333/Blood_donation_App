@@ -8,6 +8,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.bdc.databinding.ActivityRequestBloodBinding
 import java.util.UUID
+import com.google.firebase.firestore.FirebaseFirestore
 
 class RequestBloodActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRequestBloodBinding
@@ -82,12 +83,37 @@ class RequestBloodActivity : AppCompatActivity() {
             urgency = getSelectedUrgency()
         )
 
-        // Show notification
+        // Save request to Firestore with owner token so others can respond
+        val db = FirebaseFirestore.getInstance()
+        val sharedPref = getSharedPreferences("fcm_token", MODE_PRIVATE)
+        val ownerToken = sharedPref.getString("token", null)
+
+        val requestMap = hashMapOf(
+            "id" to request.id,
+            "patientName" to request.patientName,
+            "bloodGroup" to request.bloodGroup,
+            "hospitalName" to request.hospitalName,
+            "contactNumber" to request.contactNumber,
+            "urgency" to request.urgency,
+            "ownerToken" to (ownerToken ?: ""),
+            "timestamp" to request.timestamp
+        )
+
+        db.collection("requests").document(request.id)
+            .set(requestMap)
+            .addOnSuccessListener {
+                android.util.Log.d("Firestore", "Request saved: ${request.id}")
+            }
+            .addOnFailureListener { e ->
+                android.util.Log.e("Firestore", "Failed to save request", e)
+            }
+
+        // Show notification for new request
         val notificationHelper = NotificationHelper(this)
         notificationHelper.showNotification(
-            "Blood Request Posted",
-            getString(R.string.post_success),
-            2
+            "New Blood Request Posted! 🩸",
+            "Urgent ${request.bloodGroup} blood required at ${request.hospitalName}",
+            NotificationHelper.NOTIFICATION_ID_NEW_REQUEST
         )
 
         // Store in MainActivity's list (using Intent)

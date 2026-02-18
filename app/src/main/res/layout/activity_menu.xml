@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/menuTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="BDC Menu"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:textColor="@color/black"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/btnAboutUs"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="About Us"
+        android:layout_marginBottom="12dp"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnTeamDetails"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Team Details"
+        android:layout_marginBottom="12dp"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnTeamMembers"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Team Members"
+        android:layout_marginBottom="12dp"
+        android:textSize="18sp" />
+
+    <Button
+        android:id="@+id/btnProjectDescription"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:text="Project Description"
+        android:layout_marginBottom="12dp"
+        android:textSize="18sp" />
+
+</LinearLayout>
